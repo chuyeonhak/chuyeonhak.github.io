@@ -3,25 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="HOLDIPOP 지원 및 개인정보 처리방침">
-  <title>HOLDIPOP</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; font: 1.0625rem/1.6 system-ui, sans-serif; }
-    main { max-width: 36rem; margin: 0 auto; padding: 3rem 1.5rem; }
-    h1 { margin: 0 0 1rem; font-size: 2rem; }
-    nav { display: grid; justify-items: start; gap: .5rem; }
-    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-    nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  </style>
+  <meta name="theme-color" content="#0b1988">
+  <meta name="description" content="개인 개발자 Yeonhak Chu의 앱과 게임을 만나 보세요. HOLDIPOP 소개, 고객 지원, 개인정보 처리방침.">
+  <title>Yeonhak Chu · App Select</title>
+  <link rel="icon" href="assets/gamepad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 11 13">
+      <path fill="currentColor" d="M5 0h1v3h1v2h2v1h2v1H9v1H7v2H6v3H5v-3H4V8H2V7H0V6h2V5h2V3h1z"/>
+      <path fill="white" d="M5 5h1v3H5zM4 6h3v1H4z"/>
+    </symbol>
+    <symbol id="ornament" viewBox="0 0 40 36">
+      <path fill="#ff91b7" d="M5 8h2v2H5zM28 30h2v2h-2z"/>
+      <path fill="#88eaff" d="M3 23h2v3h3v2H5v3H3v-3H0v-2h3zM32 1h2v2h2v2h-2v2h-2V5h-2V3h2z"/>
+      <use href="#spark" x="11" y="5" width="20" height="26" color="#ff962a"/>
+      <use href="#spark" x="11" y="3" width="20" height="26" color="#ffea52"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 12 18">
+      <path fill="#090934" d="M7 0h5v5h-2v2H8v4h2v2h2v5H7v-2H5v-2H3v-2H1v-2H0V8h1V6h2V4h2V2h2z"/>
+      <path fill="#adb6ff" d="M8 1h3v3H9v2H7v2H5v2h2v2h2v2h2v2H8v-2H6v-2H4v-2H2V8h2V6h2V4h2z"/>
+      <path fill="#fff9df" d="M8 1h3v2H9v2H7v2H5v2h2v2h2v2h2v2H8v-2H6v-2H4V9H2V7h2V5h2V3h2z"/>
+    </symbol>
+    <symbol id="controller" viewBox="0 0 17 13">
+      <path d="M3 0h4v1h3V0h4v1h1v1h1v4h1v6h-1v1h-3v-1h-1v-2H5v2H4v1H1v-1H0V6h1V2h1V1h1z"/>
+      <path fill="#10153d" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM10 5h2v2h-2zM12 3h2v2h-2z"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <img src="assets/gamepad.svg" width="45" height="32" alt="">
+      Yeonhak Chu
+    </div>
+    <div class="options" hidden>
+      <button id="sound" aria-label="효과음" data-en-label="Sound effects" aria-pressed="false">
+        <svg viewBox="0 0 18 16" aria-hidden="true">
+          <path d="M0 5h4V4h1V3h1V2h1V1h2v14H7v-1H6v-1H5v-1H4v-1H0z"/>
+          <path class="off" d="M11 5h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z"/>
+          <path class="on" d="M11 4h1v1h1v6h-1v1h-1v-2h1V6h-1zM13 1h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V5h-1V3h-1z"/>
+        </svg>
+      </button>
+      <button id="language" aria-label="Switch to English" data-en-label="한국어로 전환">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2zM7 2h2v2h1v3H6V4h1zM5 2v2H4v3H2V5h1V3h1V2zM11 2h1v1h1v2h1v2h-2V4h-1zM7 14h2v-2h1V9H6v3h1zM5 14v-2H4V9H2v2h1v2h1v1zM11 14h1v-1h1v-2h1V9h-2v3h-1z"/>
+        </svg>
+        <span data-en="EN">KO</span>
+      </button>
+    </div>
+  </header>
   <main>
-    <h1>HOLDIPOP</h1>
-    <nav aria-label="지원 및 개인정보">
-      <a href="https://tricolor-rest-ba8.notion.site/support-43685f14a5628031ad39dd94bb2886f8">지원 · <span lang="en">Support</span></a>
-      <a href="https://tricolor-rest-ba8.notion.site/privacy-43685f14a56280789891c7be460d6055">개인정보 처리방침 · <span lang="en">Privacy Policy</span></a>
-    </nav>
+    <h1>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+      <img src="assets/title.svg" alt="APP SELECT" width="595" height="85">
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </h1>
+    <div class="showcase">
+      <div class="stage" aria-hidden="true">
+        <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
+        <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
+        <img src="assets/podium.svg" width="348" height="81" alt="">
+      </div>
+
+      <!-- Each profile supplies its own selector portrait, name and links.
+           To add an app, copy a profile, keep it hidden and edit its content. -->
+      <article class="profile">
+        <img class="sprite" src="assets/holdipop.webp" width="720" height="720" alt="">
+        <div class="panel">
+          <div class="meta">
+            <svg viewBox="0 0 17 13" aria-hidden="true"><use href="#controller"/></svg>
+            <span data-en="Card game">카드 게임</span><span>iOS</span>
+          </div>
+          <h2>HOLDIPOP</h2>
+          <p data-en="Play solo Texas Hold’em against AI. Practice offline, no sign-in needed.">AI와 함께 즐기는 1인용 텍사스 홀덤.<br>로그인 없이 오프라인으로 연습할 수 있어요.</p>
+          <div class="links">
+            <a href="https://tricolor-rest-ba8.notion.site/support-43685f14a5628031ad39dd94bb2886f8">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 0h6v1h2v1h1v2h1v3h1v5h-1v2h-1v1h-3v1H7v-3h4v1h2v-2h-2V6h2V4h-1V3h-1V2H5v1H4v1H3v2h2v6H1v-1H0V7h1V4h1V2h1V1h2z"/>
+              </svg>
+              <span data-en="Support">고객 지원</span>
+            </a>
+            <a href="https://tricolor-rest-ba8.notion.site/privacy-43685f14a56280789891c7be460d6055">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill-rule="evenodd" d="M7 0h2v1h3v1h3v7h-1v2h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3v-1H2V9H1V2h3V1h3zM7 2h2v1h3v1h1v5h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4V9H3V4h1V3h3z"/>
+                <path d="M7 5h2v1h1v2H9v2H7V8H6V6h1z"/>
+              </svg>
+              <span data-en="Privacy Policy">개인정보 처리방침</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="profile developer" hidden>
+        <img class="sprite" src="assets/developer.webp" width="720" height="720" alt="">
+        <div class="panel">
+          <div class="meta">
+            <svg viewBox="0 0 18 14" aria-hidden="true">
+              <path d="M3 3h3v2H4v1H3v2h1v1h2v2H3v-1H2V9H1V8H0V6h1V5h1V4h1zM15 3h-3v2h2v1h1v2h-1v1h-2v2h3v-1h1V9h1V8h1V6h-1V5h-1V4h-1zM10 0h2v4h-1v3h-1v3H9v4H7v-4h1V7h1V4h1z"/>
+            </svg>
+            <span data-en="Developer">개발자</span><span>iOS</span>
+          </div>
+          <h2>Yeonhak Chu</h2>
+          <p data-en="Hi, I’m Yeonhak Chu, an independent developer building apps and games for iOS.">안녕하세요, iOS 앱과 게임을 만드는<br>개인 개발자 Yeonhak Chu입니다.</p>
+          <div class="links">
+            <a href="https://github.com/chuyeonhak">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h9v9h-2V4h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H5V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2H7zM0 2h5v2H2v10h10v-3h2v5H0z"/></svg>
+              <span data-en="View GitHub">GitHub 보기</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="selection" role="group" aria-label="캐릭터 선택" data-en-label="Select a character" hidden>
+        <button class="arrow previous" aria-label="이전 캐릭터" data-en-label="Previous character">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <div class="portraits"></div>
+        <button class="arrow next" aria-label="다음 캐릭터" data-en-label="Next character">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+    </div>
+    <span class="sr-only" role="status"></span>
   </main>
+  <footer>© 2026 Yeonhak Chu</footer>
 </body>
 </html>
