@@ -1,10 +1,14 @@
 const showcase = document.querySelector('.showcase');
 const profiles = [...showcase.querySelectorAll('.profile')];
 const portraits = showcase.querySelector('.portraits');
+const visibleSlots = 5;
+portraits.style.setProperty('--visible-slots', visibleSlots);
+portraits.classList.toggle('sliding', profiles.length > visibleSlots);
 const statusText = document.querySelector('[role="status"]');
 const soundButton = document.querySelector('#sound');
 const languageButton = document.querySelector('#language');
 let current = 0;
+let firstVisible = 0;
 let audio;
 
 function playChime() {
@@ -74,7 +78,7 @@ const slots = profiles.map((profile, index) => {
   return button;
 });
 
-for (let i = slots.length; i < 5; i++) {
+for (let i = slots.length; i < visibleSlots; i++) {
   const empty = document.createElement('div');
   const portrait = document.createElement('span');
   empty.className = 'slot empty';
@@ -87,8 +91,14 @@ for (let i = slots.length; i < 5; i++) {
 
 function select(index) {
   current = (index + profiles.length) % profiles.length;
+  // Keep the row still until the selection crosses one of its edges.
+  if (current < firstVisible) firstVisible = current;
+  if (current >= firstVisible + visibleSlots) firstVisible = current - visibleSlots + 1;
+  portraits.style.setProperty('--offset', -firstVisible);
+  portraits.style.setProperty('--cursor', current - firstVisible);
   profiles.forEach((profile, i) => {
     profile.hidden = i !== current;
+    slots[i].inert = i < firstVisible || i >= firstVisible + visibleSlots;
     slots[i].setAttribute('aria-pressed', String(i === current));
   });
   statusText.textContent = slots[current].getAttribute('aria-label');
@@ -102,13 +112,14 @@ document.addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   select(current + (event.key === 'ArrowLeft' ? -1 : 1));
-  if (slots.includes(event.target)) slots[current].focus();
+  if (slots.includes(event.target)) slots[current].focus({ preventScroll: true });
 });
 
 let touchStart;
 showcase.addEventListener('touchstart', event => {
   touchStart = event.touches.length === 1 ? event.touches[0] : null;
 }, { passive: true });
+showcase.addEventListener('touchcancel', () => { touchStart = null; });
 showcase.addEventListener('touchend', event => {
   if (!touchStart) return;
   const dx = event.changedTouches[0].clientX - touchStart.clientX;

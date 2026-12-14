@@ -270,12 +270,15 @@ p {
 }
 .selection { grid-area: roster; justify-self: center; width: max-content; }
 .portraits {
+  position: relative;
   flex: none;
-  width: calc(5 * var(--slot) + 4 * var(--slot-gap) + 1px);
-  flex-wrap: wrap;
-  justify-content: center;
-  row-gap: 54px;
+  --step: calc(var(--slot) + var(--slot-gap));
+  width: calc(var(--visible-slots) * var(--step));
+  padding-inline: calc(var(--slot-gap) / 2);
+  margin-inline: calc(var(--slot-gap) / -2);
 }
+.portraits.sliding { overflow-x: clip; }
+.portraits.sliding .slot:focus-visible { outline: 2px solid white; outline-offset: 0; }
 .arrow {
   display: grid;
   place-items: center;
@@ -287,6 +290,8 @@ p {
 .slot {
   --key: #8293dc;
   --back: #505bb0;
+  flex: none;
+  translate: calc(var(--offset) * var(--step)) 0;
   width: var(--slot);
   aspect-ratio: 1;
   position: relative;
@@ -323,12 +328,15 @@ p {
   border-top-color: #fff49a;
   border-bottom-color: #ff9a26;
 }
-.slot[aria-pressed=true]::after {
+.portraits::after {
   content: "1P";
   position: absolute;
   bottom: calc(100% + 4px);
-  left: 0;
-  right: 0;
+  left: calc(var(--slot-gap) / 2);
+  width: var(--slot);
+  translate: calc(var(--cursor) * var(--step)) 0;
+  pointer-events: none;
+  text-align: center;
   padding-bottom: 15px;
   font-size: 19px;
   color: var(--gold);
@@ -363,8 +371,9 @@ footer {
 @media (prefers-reduced-motion:no-preference) {
   .sprite { animation: enter .25s ease-out; }
   .stage svg { animation: twinkle 2.3s ease-in-out infinite; }
-  .slot[aria-pressed=true]::after { animation: bob 1s steps(3, end) infinite alternate; }
+  .portraits::after { animation: bob 1s steps(3, end) infinite alternate; }
   button, a { transition: transform .1s, filter .1s; }
+  .slot, .portraits::after { transition: translate .2s ease-out, transform .1s, filter .1s; }
 }
 @keyframes enter {
   0% { opacity: .4; transform: translateY(-12px); }
@@ -412,7 +421,7 @@ footer {
   .selection { margin-top: 13px; }
   .arrow { width: 44px; height: max(var(--slot), 44px); }
   .arrow svg { width: min(5vw, 27px); }
-  .slot[aria-pressed=true]::after { font-size: 13px; padding-bottom: 11px; background-size: 15px; }
+  .portraits::after { font-size: 13px; padding-bottom: 11px; background-size: 15px; }
   .panel { padding: 25px clamp(21px, 6.5vw, 36px); }
   .meta { font-size: 14px; }
   h2 { font-size: clamp(29px, 8.9vw, 44px); }
