@@ -1,14 +1,18 @@
 const showcase = document.querySelector('.showcase');
 const profiles = [...showcase.querySelectorAll('.profile')];
 const portraits = showcase.querySelector('.portraits');
+const track = document.createElement('div');
+track.className = 'portrait-track';
+portraits.append(track);
 const visibleSlots = 5;
+const center = Math.floor(visibleSlots / 2);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 portraits.style.setProperty('--visible-slots', visibleSlots);
-portraits.classList.toggle('sliding', profiles.length > visibleSlots);
 const statusText = document.querySelector('[role="status"]');
 const soundButton = document.querySelector('#sound');
 const languageButton = document.querySelector('#language');
 let current = 0;
-let firstVisible = 0;
+let slide;
 let audio;
 
 function playChime() {
@@ -60,6 +64,9 @@ languageButton.addEventListener('click', () => {
 });
 
 const slots = profiles.map((profile, index) => {
+  // Stack inactive panels in the grid so the controls stay put across different heights.
+  profile.hidden = false;
+  profile.inert = index !== current;
   const button = document.createElement('button');
   const portrait = document.createElement('span');
   button.className = 'slot';
@@ -73,12 +80,14 @@ const slots = profiles.map((profile, index) => {
   image.alt = '';
   portrait.append(image);
   button.append(portrait);
-  button.addEventListener('click', () => select(index));
-  portraits.append(button);
+  button.addEventListener('click', () => {
+    const distance = wrap(index - current);
+    select(distance > profiles.length / 2 ? distance - profiles.length : distance);
+  });
   return button;
 });
 
-for (let i = slots.length; i < visibleSlots; i++) {
+function emptySlot() {
   const empty = document.createElement('div');
   const portrait = document.createElement('span');
   empty.className = 'slot empty';
@@ -86,33 +95,73 @@ for (let i = slots.length; i < visibleSlots; i++) {
   portrait.className = 'portrait';
   portrait.textContent = '?';
   empty.append(portrait);
-  portraits.append(empty);
+  return empty;
 }
 
-function select(index) {
-  current = (index + profiles.length) % profiles.length;
-  // Keep the row still until the selection crosses one of its edges.
-  if (current < firstVisible) firstVisible = current;
-  if (current >= firstVisible + visibleSlots) firstVisible = current - visibleSlots + 1;
-  portraits.style.setProperty('--offset', -firstVisible);
-  portraits.style.setProperty('--cursor', current - firstVisible);
+function wrap(index) {
+  return (index % slots.length + slots.length) % slots.length;
+}
+
+function centerPortraits(distance) {
+  const focused = track.contains(document.activeElement);
+  // Continue from the current visual position if another input interrupts a slide.
+  if (slide) {
+    const box = portraits.getBoundingClientRect();
+    distance += (track.getBoundingClientRect().left - box.left) / (box.width / visibleSlots);
+    slide.onfinish = null;
+    slide.cancel();
+    slide = null;
+  }
+
+  const windowSlots = [];
+  for (let i = -center; i <= center; i++) {
+    const inRange = i > -slots.length / 2 && i <= slots.length / 2;
+    windowSlots.push(inRange ? slots[wrap(current + i)] : emptySlot());
+  }
+  track.replaceChildren(...windowSlots);
+  if (focused) slots[current].focus({ preventScroll: true });
+  if (!distance || reducedMotion.matches || slots.length < visibleSlots) return;
+
+  // Temporary edge copies let a portrait exit and re-enter without crossing the row.
+  const copies = [];
+  distance = Math.max(-visibleSlots, Math.min(visibleSlots, distance));
+  for (let i = 1; i <= Math.ceil(Math.abs(distance)); i++) {
+    const copy = slots[wrap(current - Math.sign(distance) * (center + i))].cloneNode(true);
+    copy.inert = true;
+    copy.removeAttribute('aria-pressed');
+    copies.push(copy);
+    copy.style.setProperty('--column', distance > 0 ? -i : visibleSlots - 1 + i);
+    track.append(copy);
+  }
+  const start = distance * 100 / visibleSlots;
+  slide = track.animate(
+    [{ transform: `translateX(${start}%)` }, { transform: 'translateX(0)' }],
+    { duration: 210, easing: 'ease-out' }
+  );
+  slide.onfinish = () => {
+    copies.forEach(copy => copy.remove());
+    slide = null;
+  };
+}
+
+function select(distance) {
+  current = wrap(current + distance);
   profiles.forEach((profile, i) => {
-    profile.hidden = i !== current;
-    slots[i].inert = i < firstVisible || i >= firstVisible + visibleSlots;
+    profile.inert = i !== current;
     slots[i].setAttribute('aria-pressed', String(i === current));
   });
+  centerPortraits(distance);
   statusText.textContent = slots[current].getAttribute('aria-label');
   playChime();
 }
 
-showcase.querySelector('.previous').addEventListener('click', () => select(current - 1));
-showcase.querySelector('.next').addEventListener('click', () => select(current + 1));
+showcase.querySelector('.previous').addEventListener('click', () => select(-1));
+showcase.querySelector('.next').addEventListener('click', () => select(1));
 document.addEventListener('keydown', event => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
-  select(current + (event.key === 'ArrowLeft' ? -1 : 1));
-  if (slots.includes(event.target)) slots[current].focus({ preventScroll: true });
+  select(event.key === 'ArrowLeft' ? -1 : 1);
 });
 
 let touchStart;
@@ -124,7 +173,7 @@ showcase.addEventListener('touchend', event => {
   if (!touchStart) return;
   const dx = event.changedTouches[0].clientX - touchStart.clientX;
   const dy = event.changedTouches[0].clientY - touchStart.clientY;
-  if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) select(current + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) select(dx < 0 ? 1 : -1);
   touchStart = null;
 });
 

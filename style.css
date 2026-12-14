@@ -122,6 +122,8 @@ h1 svg:last-child { transform: scaleX(-1); }
   touch-action: pan-y pinch-zoom;
 }
 .profile { display: contents; }
+.profile[inert] .panel { visibility: hidden; }
+.profile[inert] .sprite { display: none; }
 .stage, .sprite {
   grid-area: stage;
   justify-self: center;
@@ -263,7 +265,7 @@ p {
 .links a:only-child, .links .download { grid-column: 1 / -1; }
 
 /* Portraits */
-.selection, .portraits {
+.selection, .portrait-track {
   display: flex;
   gap: var(--slot-gap);
   align-items: center;
@@ -274,11 +276,15 @@ p {
   flex: none;
   --step: calc(var(--slot) + var(--slot-gap));
   width: calc(var(--visible-slots) * var(--step));
-  padding-inline: calc(var(--slot-gap) / 2);
   margin-inline: calc(var(--slot-gap) / -2);
+  overflow-x: clip;
 }
-.portraits.sliding { overflow-x: clip; }
-.portraits.sliding .slot:focus-visible { outline: 2px solid white; outline-offset: 0; }
+.portrait-track { position: relative; justify-content: center; }
+.portrait-track .slot[inert] {
+  position: absolute;
+  left: calc(var(--column) * var(--step) + var(--slot-gap) / 2);
+}
+.portraits .slot:focus-visible { outline: 2px solid white; outline-offset: 0; }
 .arrow {
   display: grid;
   place-items: center;
@@ -291,7 +297,6 @@ p {
   --key: #8293dc;
   --back: #505bb0;
   flex: none;
-  translate: calc(var(--offset) * var(--step)) 0;
   width: var(--slot);
   aspect-ratio: 1;
   position: relative;
@@ -332,9 +337,9 @@ p {
   content: "1P";
   position: absolute;
   bottom: calc(100% + 4px);
-  left: calc(var(--slot-gap) / 2);
+  left: 50%;
   width: var(--slot);
-  translate: calc(var(--cursor) * var(--step)) 0;
+  translate: -50% 0;
   pointer-events: none;
   text-align: center;
   padding-bottom: 15px;
@@ -373,7 +378,6 @@ footer {
   .stage svg { animation: twinkle 2.3s ease-in-out infinite; }
   .portraits::after { animation: bob 1s steps(3, end) infinite alternate; }
   button, a { transition: transform .1s, filter .1s; }
-  .slot, .portraits::after { transition: translate .2s ease-out, transform .1s, filter .1s; }
 }
 @keyframes enter {
   0% { opacity: .4; transform: translateY(-12px); }
