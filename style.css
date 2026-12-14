@@ -313,6 +313,7 @@ p {
   top: 0;
   pointer-events: none;
 }
+.portrait img[src$="/shuttlelog.webp"] { width: 100%; left: 0; }
 .slot[aria-pressed=true] {
   --key: var(--gold);
   --back: #24c9b4;
@@ -379,8 +380,8 @@ footer {
   .showcase { row-gap: 50px; }
   .panel { padding-block: 28px; }
   .links { margin-top: 18px; }
-  .dareu .links { row-gap: 6px; }
-  .dareu .links a { min-height: 50px; }
+  .links:has(.download) { row-gap: 6px; }
+  .links:has(.download) a { min-height: 50px; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   :root {
@@ -423,6 +424,8 @@ footer {
 }
 @media (max-width: 370px) {
   :root { --p: 2px; }
+  .shuttlelog .meta { font-size: clamp(12px, 3.7vw, 14px); gap: 5px; }
+  .shuttlelog .meta span:last-child::before { padding-right: 5px; }
   .brand img { width: 30px; }
   .brand { font-size: 13px; }
   .panel { padding-inline: 19px; }

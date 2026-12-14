@@ -51,6 +51,7 @@ languageButton.addEventListener('click', () => {
   const english = document.documentElement.lang === 'ko';
   document.documentElement.lang = english ? 'en' : 'ko';
   localizations.forEach(localize => localize(english));
+  statusText.textContent = slots[current].getAttribute('aria-label');
   playChime();
 });
 
@@ -58,7 +59,10 @@ const slots = profiles.map((profile, index) => {
   const button = document.createElement('button');
   const portrait = document.createElement('span');
   button.className = 'slot';
-  button.setAttribute('aria-label', profile.querySelector('h2').textContent);
+  const title = profile.querySelector('h2');
+  const syncLabel = () => button.setAttribute('aria-label', title.textContent);
+  syncLabel();
+  if (title.dataset.en) localizations.push(syncLabel);
   portrait.className = 'portrait';
   const image = new Image();
   image.src = profile.querySelector('.sprite').src;
