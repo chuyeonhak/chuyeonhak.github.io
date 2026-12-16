@@ -168,6 +168,7 @@ h1 svg:last-child { transform: scaleX(-1); }
   filter: drop-shadow(0 4px #020d5038);
 }
 .linky .sprite { translate: 0 10%; }
+.letterseeds .sprite { translate: 3% 0; }
 .stage svg { position: absolute; width: 7%; aspect-ratio: 11/13; color: var(--gold); }
 .stage svg:nth-child(1) { left: 1%; top: 9%; animation-delay: -.8s; }
 .stage svg:nth-child(2) { right: 3%; top: 24%; width: 5%; color: #8affff; }
@@ -324,6 +325,7 @@ p {
   pointer-events: none;
 }
 .portrait img[src$="/shuttlelog.webp"] { width: 100%; left: 0; }
+.portrait img[src$="/letterseeds.webp"] { width: 100%; left: 3%; }
 .slot[aria-pressed=true] {
   --key: var(--gold);
   --back: #24c9b4;
