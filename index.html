@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1988">
-  <meta name="description" content="개인 개발자 Yeonhak Chu의 앱과 게임을 만나 보세요. HOLDIPOP, Linky, DareU, 셔틀로그, LetterSeeds를 선택해 소개와 고객 지원 정보를 확인하세요.">
-  <title>Yeonhak Chu · App Select</title>
+  <meta name="description" content="enek가 만든 iOS 앱과 게임을 만나 보세요. LetterSeeds, Linky, DareU, 셔틀로그, HOLDIPOP의 캐릭터를 선택하면 앱 소개와 다운로드, 고객 지원 정보를 볼 수 있어요.">
+  <title>enek가 만든 앱 모아보기 · App Select</title>
   <link rel="icon" href="assets/gamepad.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=letterseeds">
-  <script src="app.js?v=center" defer></script>
+  <link rel="stylesheet" href="style.css?v=app-cards">
+  <script src="app.js?v=app-cards" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,6 +37,9 @@
     <symbol id="download" viewBox="0 0 16 16">
       <path d="M7 0h2v7h2V5h2v3h-2v2H9v2H7v-2H5V8H3V5h2v2h2zM1 11h2v3h10v-3h2v5H1z"/>
     </symbol>
+    <symbol id="hourglass" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M2 1h12v2h-1v3h-2v1h-1v2h1v1h2v3h1v2H2v-2h1v-3h2V9h1V7H5V6H3V3H2zM5 3v2h2v1h2V5h2V3zM7 10v1H5v2h6v-2H9v-1z"/>
+    </symbol>
     <symbol id="controller" viewBox="0 0 17 13">
       <path d="M3 0h4v1h3V0h4v1h1v1h1v4h1v6h-1v1h-3v-1h-1v-2H5v2H4v1H1v-1H0V6h1V2h1V1h1z"/>
       <path fill="#10153d" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM10 5h2v2h-2zM12 3h2v2h-2z"/>
@@ -45,7 +48,7 @@
   <header>
     <div class="brand">
       <img src="assets/gamepad.svg" width="45" height="32" alt="">
-      Yeonhak Chu
+      enek
     </div>
     <div class="options" hidden>
       <button id="sound" aria-label="효과음" data-en-label="Sound effects" aria-pressed="false">
@@ -78,21 +81,27 @@
 
       <!-- Each profile supplies its own selector portrait, name and links.
            To add an app, copy a profile, keep it hidden and edit its content. -->
-      <article class="profile">
-        <img class="sprite" src="assets/holdipop.webp" width="720" height="720" alt="">
+      <article class="profile letterseeds">
+        <img class="sprite" src="assets/letterseeds.webp" width="720" height="720" alt="">
         <div class="panel">
           <div class="meta">
-            <svg viewBox="0 0 17 13" aria-hidden="true"><use href="#controller"/></svg>
-            <span data-en="Card game">카드 게임</span><span>iOS</span>
+            <svg viewBox="0 0 16 12" aria-hidden="true">
+              <path fill-rule="evenodd" d="M0 0h16v12H0zM3 2v1h2v1h2v1h2V4h2V3h2V2zM2 5v5h12V5h-2v1h-2v1H6V6H4V5z"/>
+            </svg>
+            <span data-en="Letter notes">편지 노트</span><span>iPhone</span>
           </div>
-          <h2>HOLDIPOP</h2>
-          <p data-en="Play solo Texas Hold’em against AI. Practice offline, no sign-in needed.">AI와 함께 즐기는 1인용 텍사스 홀덤.<br>로그인 없이 오프라인으로 연습할 수 있어요.</p>
+          <h2>LetterSeeds</h2>
+          <p data-en="Save little moments for each person, then pick the ones to share in your next letter.">마음에 남은 순간을 사람별로 적어 두고,<br>편지 쓸 때 필요한 글만 골라 보세요.</p>
           <div class="links">
-            <a href="https://tricolor-rest-ba8.notion.site/support-43685f14a5628031ad39dd94bb2886f8">
+            <a class="download" href="https://apps.apple.com/kr/app/id6847975606">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#download"/></svg>
+              <span data-en="Download on the App Store">App Store에서 다운로드</span>
+            </a>
+            <a href="https://tricolor-rest-ba8.notion.site/Support-43885f14a56280da98f6de9a530671e0">
               <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#support"/></svg>
               <span data-en="Support">고객 지원</span>
             </a>
-            <a href="https://tricolor-rest-ba8.notion.site/privacy-43685f14a56280789891c7be460d6055">
+            <a href="https://tricolor-rest-ba8.notion.site/Privacy-43885f14a56280aa8f89c8c5b9384e6b">
               <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#privacy"/></svg>
               <span data-en="Privacy Policy">개인정보 처리방침</span>
             </a>
@@ -107,18 +116,22 @@
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path fill-rule="evenodd" d="M3 0h10v1h1v15h-2v-1h-2v-1H9v-1H7v1H6v1H4v1H2V1h1zM4 2v11h1v-1h2v-1h2v1h2v1h1V2z"/>
             </svg>
-            <span data-en="Link manager">링크 관리</span><span>iOS</span>
+            <span data-en="Link manager">링크 관리</span><span>iPhone · iPad</span>
           </div>
           <h2>Linky</h2>
           <p data-en="Save links to videos, articles and places in one spot so you can find them later.">나중에 볼 영상부터 가고 싶은 맛집까지,<br>링크를 한곳에 모아두고 다시 찾아보세요.</p>
           <div class="links">
-            <a href="https://docs.google.com/document/d/1Amgp8dO7Wr7b2N1KVmOL0_OgVtM6lIrRPVRypFHzxII/edit">
+            <a class="download" href="https://apps.apple.com/kr/app/id6457201380">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#download"/></svg>
+              <span data-en="Download on the App Store">App Store에서 다운로드</span>
+            </a>
+            <button type="button" id="linky-help" aria-haspopup="dialog" aria-controls="linky-support">
               <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#support"/></svg>
               <span data-en="Support">고객 지원</span>
-            </a>
-            <a href="https://apps.apple.com/kr/app/id6457201380">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#download"/></svg>
-              <span data-en="App Store">App Store</span>
+            </button>
+            <a href="https://tricolor-rest-ba8.notion.site/Linky-Privacy-Policy-1-1-2-43885f14a56280959127c3a8288768f4">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#privacy"/></svg>
+              <span data-en="Privacy Policy">개인정보 처리방침</span>
             </a>
           </div>
         </div>
@@ -129,7 +142,7 @@
         <div class="panel">
           <div class="meta">
             <svg viewBox="0 0 17 13" aria-hidden="true"><use href="#controller"/></svg>
-            <span data-en="Party games">파티 게임</span><span>iOS</span>
+            <span data-en="Party games">파티 게임</span><span>iPhone · iPad</span>
           </div>
           <h2>DareU</h2>
           <p data-en="Break the ice on a date or challenge friends to a quick reaction game.">첫 만남엔 어색함을 풀어 줄 게임을,<br>친구들과는 순발력 대결을 즐겨 보세요.</p>
@@ -178,23 +191,25 @@
         </div>
       </article>
 
-      <article class="profile letterseeds" hidden>
-        <img class="sprite" src="assets/letterseeds.webp" width="720" height="720" alt="">
+      <article class="profile holdipop" hidden>
+        <img class="sprite" src="assets/holdipop.webp" width="720" height="720" alt="">
         <div class="panel">
           <div class="meta">
-            <svg viewBox="0 0 16 12" aria-hidden="true">
-              <path fill-rule="evenodd" d="M0 0h16v12H0zM3 2v1h2v1h2v1h2V4h2V3h2V2zM2 5v5h12V5h-2v1h-2v1H6V6H4V5z"/>
-            </svg>
-            <span data-en="Letter notes">편지 노트</span><span>iPhone</span>
+            <svg viewBox="0 0 17 13" aria-hidden="true"><use href="#controller"/></svg>
+            <span data-en="Card game">카드 게임</span><span>iPhone</span>
           </div>
-          <h2>LetterSeeds</h2>
-          <p data-en="Save little moments for each person, then pick the ones to share in your next letter.">마음에 남은 순간을 사람별로 적어 두고,<br>편지 쓸 때 필요한 글만 골라 보세요.</p>
+          <h2>HOLDIPOP</h2>
+          <p data-en="Play solo Texas Hold’em against AI. Practice offline, no sign-in needed.">AI와 함께 즐기는 1인용 텍사스 홀덤.<br>로그인 없이 오프라인으로 연습할 수 있어요.</p>
           <div class="links">
-            <a href="https://tricolor-rest-ba8.notion.site/Support-43885f14a56280da98f6de9a530671e0">
+            <span class="download pending">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#hourglass"/></svg>
+              <span data-en="Coming soon to the App Store">App Store 출시 준비 중</span>
+            </span>
+            <a href="https://tricolor-rest-ba8.notion.site/support-43685f14a5628031ad39dd94bb2886f8">
               <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#support"/></svg>
               <span data-en="Support">고객 지원</span>
             </a>
-            <a href="https://tricolor-rest-ba8.notion.site/Privacy-43885f14a56280aa8f89c8c5b9384e6b">
+            <a href="https://tricolor-rest-ba8.notion.site/privacy-43685f14a56280789891c7be460d6055">
               <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#privacy"/></svg>
               <span data-en="Privacy Policy">개인정보 처리방침</span>
             </a>
@@ -211,8 +226,8 @@
             </svg>
             <span data-en="Developer">개발자</span><span>iOS</span>
           </div>
-          <h2>Yeonhak Chu</h2>
-          <p data-en="Hi, I’m Yeonhak Chu, an independent developer building apps and games for iOS.">안녕하세요, iOS 앱과 게임을 만드는<br>개인 개발자 Yeonhak Chu입니다.</p>
+          <h2>enek</h2>
+          <p data-en="Hi, I’m enek, an independent developer building apps and games for iOS.">안녕하세요, iOS 앱과 게임을 만드는<br>개인 개발자 enek입니다.</p>
           <div class="links">
             <a href="https://github.com/chuyeonhak">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h9v9h-2V4h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H5V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2H7zM0 2h5v2H2v10h10v-3h2v5H0z"/></svg>
@@ -234,6 +249,13 @@
     </div>
     <span class="sr-only" role="status"></span>
   </main>
-  <footer>© 2026 Yeonhak Chu</footer>
+  <dialog id="linky-support" class="panel" aria-labelledby="help-title" aria-describedby="help-info">
+    <h2 id="help-title" data-en="Linky Support">Linky 고객 지원</h2>
+    <p id="help-info" data-en="Open Linky and tap More → Inquiry to send a question or report a problem.">Linky 앱에서 <strong>더보기 → 문의하기</strong>를 눌러 궁금한 점이나 불편한 점을 보내 주세요.</p>
+    <form method="dialog" class="links">
+      <button data-en="Close">닫기</button>
+    </form>
+  </dialog>
+  <footer>© 2026 enek</footer>
 </body>
 </html>

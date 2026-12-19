@@ -11,6 +11,8 @@ portraits.style.setProperty('--visible-slots', visibleSlots);
 const statusText = document.querySelector('[role="status"]');
 const soundButton = document.querySelector('#sound');
 const languageButton = document.querySelector('#language');
+const linkySupport = document.querySelector('#linky-support');
+document.querySelector('#linky-help').addEventListener('click', () => linkySupport.showModal());
 let current = 0;
 let slide;
 let audio;
@@ -158,7 +160,7 @@ function select(distance) {
 showcase.querySelector('.previous').addEventListener('click', () => select(-1));
 showcase.querySelector('.next').addEventListener('click', () => select(1));
 document.addEventListener('keydown', event => {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  if (linkySupport.open || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   select(event.key === 'ArrowLeft' ? -1 : 1);
