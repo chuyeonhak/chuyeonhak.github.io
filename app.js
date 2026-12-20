@@ -48,12 +48,14 @@ soundButton.addEventListener('click', async () => {
   }
 });
 
-const localizations = [...document.querySelectorAll('[data-en], [data-en-label]')].map(node => {
+const localizations = [...document.querySelectorAll('[data-en], [data-en-label], [data-en-href]')].map(node => {
   const ko = [...node.childNodes];
   const label = node.getAttribute('aria-label');
+  const href = node.getAttribute('href');
   return english => {
     if (node.dataset.en) node.replaceChildren(...(english ? [node.dataset.en] : ko));
     if (node.dataset.enLabel) node.setAttribute('aria-label', english ? node.dataset.enLabel : label);
+    if (node.dataset.enHref) node.setAttribute('href', english ? node.dataset.enHref : href);
   };
 });
 

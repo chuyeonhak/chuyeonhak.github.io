@@ -344,7 +344,7 @@ dialog.panel strong { color: var(--gold); white-space: nowrap; }
   top: 0;
   pointer-events: none;
 }
-.portrait img[src$="/shuttlelog.webp"] { width: 100%; left: 0; }
+.portrait img:is([src$="/shuttlelog.webp"], [src$="/ppikong.webp"], [src$="/ryu.webp"]) { width: 100%; left: 0; }
 .portrait img[src$="/letterseeds.webp"] { width: 100%; left: 3%; }
 .slot[aria-pressed=true] {
   --key: var(--gold);
