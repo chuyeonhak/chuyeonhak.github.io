@@ -13,7 +13,8 @@ const soundButton = document.querySelector('#sound');
 const languageButton = document.querySelector('#language');
 const linkySupport = document.querySelector('#linky-support');
 document.querySelector('#linky-help').addEventListener('click', () => linkySupport.showModal());
-let current = 0;
+const requestedApp = new URLSearchParams(location.search).get('app');
+let current = Math.max(0, profiles.findIndex(profile => profile.id === requestedApp));
 let slide;
 let audio;
 
